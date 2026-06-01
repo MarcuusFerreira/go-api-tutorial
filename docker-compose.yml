@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  go_db:
+    container_name: go_db
+    image: postgres:16-alpine3.23
+    environment:
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - "pgdata:/var/lib/postgresql/data"
+  go_api :
+    container_name: go_api
+    image: go-api:alpine
+    ports:
+      - "8000:8000"
+    depends_on:
+      - go_db
+
+
+volumes:
+  pgdata: {}
